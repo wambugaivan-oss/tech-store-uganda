@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Store Uganda – Samsung & Apple | William Street, Kampala</title>
+<meta name="description" content="Uganda's home for Samsung and Apple. Shop phones, laptops, tablets, accessories and repairs. William Street, Kampala. Call 0756 922 058.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Unbounded:wght@200;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0ede8;
+  --dark: #0a0a0a;
+  --blue: #1428A0;
+  --apple-gray: #1d1d1f;
+  --muted: #888880;
+  --white: #fafaf8;
+  --green: #25D366;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--dark);
+  color: var(--white);
+  overflow-x: hidden;
+  min-height: 100vh;
+  cursor: crosshair;
+}
+
+/* ── CURSOR ── */
+.cursor {
+  width: 10px; height: 10px;
+  background: white;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.topbar-brand {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.topbar-brand span { color: var(--muted); }
+.topbar-contact {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.topbar-contact a {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.topbar-contact a:hover { color: var(--white); }
+.topbar-wa {
+  background: var(--green) !important;
+  color: white !important;
+  padding: 8px 16px;
+  font-weight: 700;
+}
+
+/* ── TICKER ── */
+.ticker-wrap {
+  position: fixed;
+  top: 57px; left: 0; right: 0;
+  z-index: 99;
+  background: rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 8px 0;
+  overflow: hidden;
+}
+.ticker-inner {
+  display: flex;
+  animation: ticker 24s linear infinite;
+  white-space: nowrap;
+}
+.ticker-inner span {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  padding: 0 28px;
+}
+.ticker-inner span.hi { color: rgba(255,255,255,0.7); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 6% 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* background grid lines */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: riseIn 0.8s 0.2s ease forwards;
+}
+
+.hero-headline {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(36px, 8vw, 110px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -4px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: riseIn 0.9s 0.35s ease forwards;
+}
+.hero-headline .line2 {
+  display: block;
+  color: rgba(255,255,255,0.18);
+}
+
+.hero-sub {
+  font-size: clamp(13px, 1.8vw, 17px);
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 0 auto 52px;
+  opacity: 0;
+  animation: riseIn 0.9s 0.5s ease forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: riseIn 0.9s 0.65s ease forwards;
+  margin-bottom: 80px;
+}
+.hero-btn {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-btn-wa {
+  background: var(--green);
+  color: white;
+}
+.hero-btn-wa:hover { opacity: 0.85; transform: translateY(-2px); }
+.hero-btn-ghost {
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+}
+.hero-btn-ghost:hover {
+  border-color: white;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ── STORE CARDS ── */
+.stores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  min-height: 100vh;
+}
+
+.store-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 60px 7%;
+  min-height: 100vh;
+  text-decoration: none;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+/* Samsung side */
+.store-samsung {
+  background: #0a0f2e;
+}
+.store-samsung::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1428A0 0%, #0a0f2e 60%);
+  opacity: 0.6;
+  transition: opacity 0.4s;
+}
+.store-samsung:hover::before { opacity: 0.85; }
+.store-samsung .store-bg-num {
+  color: rgba(20,40,160,0.25);
+}
+
+/* Apple side */
+.store-apple {
+  background: #1a1a1a;
+}
+.store-apple::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3a3a3c 0%, #1a1a1a 60%);
+  opacity: 0.6;
+  transition: opacity 0.4s;
+}
+.store-apple:hover::before { opacity: 0.85; }
+.store-apple .store-bg-num {
+  color: rgba(255,255,255,0.04);
+}
+
+/* hover lift line */
+.store-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.store-samsung::after { background: #1428A0; }
+.store-apple::after { background: #ffffff; }
+.store-card:hover::after { transform: scaleX(1); }
+
+.store-card:hover { transform: none; }
+.store-card:hover .store-enter-btn {
+  transform: translateX(8px);
+}
+
+.store-bg-num {
+  position: absolute;
+  top: 50%; right: -2%;
+  transform: translateY(-50%);
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(120px, 22vw, 320px);
+  font-weight: 900;
+  letter-spacing: -12px;
+  pointer-events: none;
+  line-height: 1;
+  z-index: 0;
+}
+
+.store-content {
+  position: relative;
+  z-index: 1;
+}
+
+.store-badge {
+  display: inline-block;
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 5px 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+}
+.store-samsung .store-badge { border-color: rgba(20,40,160,0.6); color: #6b8cff; }
+.store-apple .store-badge { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); }
+
+.store-logo {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 5.5vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 0.95;
+  color: white;
+  margin-bottom: 8px;
+}
+.store-logo-sub {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(14px, 2.5vw, 28px);
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 28px;
+}
+
+.store-products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 36px;
+}
+.store-prod-tag {
+  font-size: 0.6rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.08);
+  white-space: nowrap;
+}
+.store-samsung .store-prod-tag.featured {
+  background: rgba(20,40,160,0.4);
+  border-color: rgba(20,40,160,0.6);
+  color: #a0b4ff;
+}
+.store-apple .store-prod-tag.featured {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.2);
+  color: white;
+}
+
+.store-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 320px;
+  margin-bottom: 36px;
+}
+
+.store-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: white;
+  transition: transform 0.3s ease;
+}
+.store-samsung .store-enter-btn { color: #6b8cff; }
+.store-enter-arrow {
+  font-size: 1.2rem;
+  display: inline-block;
+}
+
+.store-divider {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.08) 20%, rgba(255,255,255,0.08) 80%, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+.store-divider-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px; height: 48px;
+  background: var(--dark);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.58rem;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted);
+  z-index: 11;
+}
+
+/* ── INFO STRIP ── */
+.info-strip {
+  background: #111;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 40px 6%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.info-item {
+  padding: 32px 28px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.info-item:last-child { border-right: none; }
+.info-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.info-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.info-desc {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 28px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-brand {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255,255,255,0.25);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: rgba(255,255,255,0.7); }
+.footer-copy {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── FLOAT WA ── */
+.float-wa {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 52px; height: 52px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+  transition: transform 0.2s;
+  text-decoration: none;
+}
+.float-wa:hover { transform: scale(1.1); }
+.float-wa svg { width: 26px; height: 26px; fill: white; }
+
+/* ── ANIMATIONS ── */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* mobile hamburger for topbar */
+.topbar-ham { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.topbar-ham span { display: block; width: 22px; height: 2px; background: var(--muted); transition: all 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .stores { grid-template-columns: 1fr; }
+  .store-card { min-height: 85vh; }
+  .store-divider { display: none; }
+  .info-strip { grid-template-columns: repeat(2, 1fr); }
+  .topbar-contact { display: none; }
+  .topbar-ham { display: flex; }
+  .hero { min-height: 60vh; }
+}
+@media (max-width: 600px) {
+  .info-strip { grid-template-columns: 1fr; }
+  .hero-headline { letter-spacing: -2px; }
+  .cursor { display: none; }
+  body { cursor: default; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-brand">TECH STORE <span>·</span> UGANDA</div>
+  <div class="topbar-contact">
+    <a href="tel:+256756922058">0756 922 058</a>
+    <a href="#stores">Our Stores</a>
+    <a href="https://wa.me/256756922058?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20your%20stores" class="topbar-wa" target="_blank">💬 WhatsApp</a>
+  </div>
+  <div class="topbar-ham" id="topbarHam">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="hi">SAMSUNG STORE</span><span>·</span>
+    <span class="hi">APPLE STORE</span><span>·</span>
+    <span>William Street · Kampala</span><span>·</span>
+    <span>We Sell · We Buy · We Fix</span><span>·</span>
+    <span>Call 0756 922 058</span><span>·</span>
+    <span>Free Delivery in Kampala</span><span>·</span>
+    <span>Genuine Products · Real Warranties</span><span>·</span>
+    <span class="hi">SAMSUNG STORE</span><span>·</span>
+    <span class="hi">APPLE STORE</span><span>·</span>
+    <span>William Street · Kampala</span><span>·</span>
+    <span>We Sell · We Buy · We Fix</span><span>·</span>
+    <span>Call 0756 922 058</span><span>·</span>
+    <span>Free Delivery in Kampala</span><span>·</span>
+    <span>Genuine Products · Real Warranties</span><span>·</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-eyebrow">William Street · Kampala · Uganda</div>
+  <h1 class="hero-headline">
+    TWO STORES.<br>
+    <span class="line2">ONE ADDRESS.</span>
+  </h1>
+  <p class="hero-sub">Uganda's home for Samsung and Apple. Genuine products, expert repairs, honest prices — all on William Street, Kampala.</p>
+  <div class="hero-cta">
+    <a href="https://wa.me/256756922058?text=Hello%2C%20I%27d%20like%20to%20visit%20your%20store" class="hero-btn hero-btn-wa" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp Us
+    </a>
+    <a href="#stores" class="hero-btn hero-btn-ghost">Choose Your Store ↓</a>
+    <a href="tel:+256756922058" class="hero-btn hero-btn-ghost">📞 Call Us</a>
+  </div>
+</section>
+
+<!-- STORE CARDS -->
+<section class="stores" id="stores">
+
+  <!-- SAMSUNG STORE -->
+  <a href="https://samsung-store-uganda.vercel.app/" target="_blank" class="store-card store-samsung">
+    <div class="store-bg-num">S</div>
+    <div class="store-content">
+      <div class="store-badge">📱 Android · Official Store</div>
+      <div class="store-logo">Samsung</div>
+      <div class="store-logo-sub">Store Uganda</div>
+      <div class="store-products">
+        <span class="store-prod-tag featured">Galaxy S25 Ultra</span>
+        <span class="store-prod-tag featured">Galaxy Z Fold 7</span>
+        <span class="store-prod-tag">Galaxy A Series</span>
+        <span class="store-prod-tag">Galaxy Book</span>
+        <span class="store-prod-tag">Galaxy Tab</span>
+        <span class="store-prod-tag">Galaxy Watch</span>
+        <span class="store-prod-tag">Galaxy Buds</span>
+        <span class="store-prod-tag">Smart TVs</span>
+        <span class="store-prod-tag">Repairs</span>
+        <span class="store-prod-tag">Trade-Ins</span>
+      </div>
+      <p class="store-desc">Galaxy phones, laptops, tablets, TVs, accessories and expert Samsung repairs. New and UK used. Best prices in Kampala.</p>
+      <div class="store-enter-btn">
+        Enter Samsung Store
+        <span class="store-enter-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- APPLE STORE -->
+  <a href="https://apple-store-uganda.vercel.app/" target="_blank" class="store-card store-apple">
+    <div class="store-bg-num">A</div>
+    <div class="store-content">
+      <div class="store-badge">🍎 iOS · macOS · Official Store</div>
+      <div class="store-logo">Apple</div>
+      <div class="store-logo-sub">Store Uganda</div>
+      <div class="store-products">
+        <span class="store-prod-tag featured">iPhone 16 Pro Max</span>
+        <span class="store-prod-tag featured">MacBook Pro M4</span>
+        <span class="store-prod-tag">iPad Pro M4</span>
+        <span class="store-prod-tag">MacBook Air M3</span>
+        <span class="store-prod-tag">AirPods Pro 2</span>
+        <span class="store-prod-tag">Apple Watch Ultra</span>
+        <span class="store-prod-tag">iMac M4</span>
+        <span class="store-prod-tag">Apple TV 4K</span>
+        <span class="store-prod-tag">Repairs</span>
+        <span class="store-prod-tag">Trade-Ins</span>
+      </div>
+      <p class="store-desc">iPhones, MacBooks, iPads, AirPods, Apple Watch and Apple accessories. New and UK used. Expert Apple repairs and unlocking.</p>
+      <div class="store-enter-btn" style="color:rgba(255,255,255,0.7);">
+        Enter Apple Store
+        <span class="store-enter-arrow">→</span>
+      </div>
+    </div>
+  </a>
+
+</section>
+
+<!-- VERTICAL DIVIDER (desktop) -->
+<div class="store-divider">
+  <div class="store-divider-dot">OR</div>
+</div>
+
+<!-- INFO STRIP -->
+<section class="info-strip reveal">
+  <div class="info-item">
+    <div class="info-num">01</div>
+    <div class="info-title">100% Genuine</div>
+    <div class="info-desc">Every Samsung and Apple product is original and authentic. Verifiable serial numbers and receipts on every purchase.</div>
+  </div>
+  <div class="info-item">
+    <div class="info-num">02</div>
+    <div class="info-title">Expert Repairs</div>
+    <div class="info-desc">Screen replacements, battery swaps, software fixes, water damage recovery — for both Samsung and Apple devices.</div>
+  </div>
+  <div class="info-item">
+    <div class="info-num">03</div>
+    <div class="info-title">Free Delivery</div>
+    <div class="info-desc">Order on WhatsApp and we deliver anywhere in Kampala for free. Fast, tracked and insured.</div>
+  </div>
+  <div class="info-item">
+    <div class="info-num">04</div>
+    <div class="info-title">Trade-Ins Welcome</div>
+    <div class="info-desc">Swap your old device — Samsung or Apple — and top up to upgrade. Best buy-back prices in Kampala.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Tech Store Uganda · William Street, Kampala</div>
+  <div class="footer-links">
+    <a href="https://samsung-store-uganda.vercel.app/" target="_blank">Samsung Store →</a>
+    <a href="https://apple-store-uganda.vercel.app/" target="_blank">Apple Store →</a>
+    <a href="https://wa.me/256756922058" target="_blank">WhatsApp →</a>
+  </div>
+  <div class="footer-copy">© 2025 · We Sell · We Buy · We Fix</div>
+</footer>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/256756922058?text=Hello%2C%20I%27d%20like%20to%20know%20more%20about%20your%20stores" class="float-wa" target="_blank">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='28px'; cursor.style.height='28px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='10px'; cursor.style.height='10px'; });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Store card hover — tint the other side
+const samsungCard = document.querySelector('.store-samsung');
+const appleCard   = document.querySelector('.store-apple');
+if (samsungCard && appleCard) {
+  samsungCard.addEventListener('mouseenter', () => { appleCard.style.opacity = '0.5'; });
+  samsungCard.addEventListener('mouseleave', () => { appleCard.style.opacity = '1'; });
+  appleCard.addEventListener('mouseenter',   () => { samsungCard.style.opacity = '0.5'; });
+  appleCard.addEventListener('mouseleave',   () => { samsungCard.style.opacity = '1'; });
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
+
